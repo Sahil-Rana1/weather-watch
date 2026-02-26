@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>WeatherNow</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            color: white;
+            transition: 0.4s ease;
+        }
+
+        body.dark {
+            background: linear-gradient(to right, #141e30, #243b55);
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .forecast-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .temp {
+            font-size: 60px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-4">
+
+        <!-- HERO SECTION -->
+        <div class="text-center mb-5 hero-section">
+            <h1 class="display-5 fw-bold mb-3">
+                🌤 Real-Time Weather Updates
+            </h1>
+            <p class="lead text-light opacity-75">
+                Get accurate weather forecasts for any city around the world instantly.
+            </p>
+        </div>
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold">🌤 WeatherNow</h4>
+            <div>
+                <button id="unitToggle" class="btn btn-outline-light btn-sm">°C</button>
+                <button id="themeToggle" class="btn btn-outline-light btn-sm">🌙</button>
+            </div>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="mx-auto mb-5 search-wrapper">
+            <div class="input-group shadow-lg">
+                <input type="text" id="cityInput" class="form-control search-input" placeholder="Search for a city...">
+
+                <button id="searchBtn" class="btn btn-search">
+                    🔍 Search
+                </button>
+
+                <button id="locationBtn" class="btn btn-location">
+                    📍
+                </button>
+            </div>
+        </div>
+
+        <!-- LOADER -->
+        <div id="loader" class="text-center hidden">
+            <div class="spinner-border text-light"></div>
+        </div>
+
+        <!-- WEATHER CONTAINER -->
+        <div id="weatherContainer" class="hidden">
+
+            <!-- CURRENT WEATHER -->
+            <div class="glass-card mb-5">
+                <div class="row align-items-center">
+
+                    <!-- LEFT -->
+                    <div class="col-md-6">
+                        <h5 id="cityName">City</h5>
+                        <p id="dateTime" class="text-light small"></p>
+
+                        <div class="d-flex align-items-center">
+                            <img id="weatherIcon" src="" width="80">
+                            <div>
+                                <div class="temp" id="temperature">--°</div>
+                                <div id="description"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT STATS -->
+                    <div class="col-md-6">
+                        <div class="row g-3">
+
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <small>Feels Like</small>
+                                    <h6 id="feelsLike"></h6>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <small>Humidity</small>
+                                    <h6 id="humidity"></h6>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <small>Wind</small>
+                                    <h6 id="wind"></h6>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <small>Pressure</small>
+                                    <h6 id="pressure"></h6>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <small>Sunrise</small>
+                                    <h6 id="sunrise"></h6>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <small>Sunset</small>
+                                    <h6 id="sunset"></h6>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- FORECAST -->
+            <h5 class="mb-3">5-Day Forecast</h5>
+            <div class="row g-3" id="forecastContainer"></div>
+
+            <!-- RECENT SEARCHES -->
+            <div class="text-center mb-4">
+                <div id="recentSearches" class="recent-container"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
